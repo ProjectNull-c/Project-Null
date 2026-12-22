@@ -1,6 +1,7 @@
 -- Lucifer UI Library (Library, ThemeManager, SaveManager)
 -- Usage: local Library, ThemeManager, SaveManager = loadstring(game:HttpGet(url))()
 return (function()
+    local genv = (getgenv and getgenv()) or _G
     local previous = genv.Library
     if type(previous) == "table" and type(previous.Unload) == "function" and not previous.Unloaded then
         pcall(previous.Unload, previous)
