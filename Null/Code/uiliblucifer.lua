@@ -1,7 +1,24 @@
 -- Lucifer UI Library (Library, ThemeManager, SaveManager)
 -- Usage: local Library, ThemeManager, SaveManager = loadstring(game:HttpGet(url))()
 return (function()
-    local genv = (getgenv and getgenv()) or _G
+    -- robust env: some executors give loadstring a sandbox without _G
+    local genv
+    do
+        local ok, g = pcall(function()
+            if type(getgenv) == "function" then
+                local e = getgenv()
+                if type(e) == "table" then return e end
+            end
+            if type(getfenv) == "function" then
+                local e = getfenv(0)
+                if type(e) == "table" then return e end
+            end
+            if type(_G) == "table" then return _G end
+            if type(shared) == "table" then return shared end
+            return {}
+        end)
+        genv = (ok and type(g) == "table" and g) or {}
+    end
     local previous = genv.Library
     if type(previous) == "table" and type(previous.Unload) == "function" and not previous.Unloaded then
         pcall(previous.Unload, previous)
